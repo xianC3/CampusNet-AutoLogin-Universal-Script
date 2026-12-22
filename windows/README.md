@@ -56,6 +56,7 @@ dotnet publish .\CampusNetManager\CampusNetManager.csproj `
 - 网络变化连续触发时在 3 秒内去重，“立即登录”仍可强制检查。
 - 日志区分 DNS、连接拒绝、TCP 超时、网络不可达、TLS、HTTP 状态和响应解析错误。
 - 找不到本机 MAC（读取不到或在线列表中不存在）时，通过自助服务仅注销最旧会话。
+- 不记录、不保存任何用户的 MAC 地址：不读取 `trusted-macs.txt`，也不会因程序目录存在该文件而切换为“踢陌生 MAC”模式。
 
 ## 自动运行
 
@@ -63,8 +64,10 @@ dotnet publish .\CampusNetManager\CampusNetManager.csproj `
 
 ## 隐私
 
-密码使用 Windows DPAPI 加密，仅保存在当前 Windows 用户的数据目录。仓库不包含账号、密码、受信 MAC 或任何个人网络配置。
+密码使用 Windows DPAPI 加密，仅保存在当前 Windows 用户的数据目录。仓库不包含账号、密码、任何 MAC 名单（如 `trusted-macs.txt`）或任何个人网络配置。
 
 ## 适用范围
 
-默认参数仅作为 Dr.COM 配置示例。使用前应在“连接设置”中核对或修改门户地址、登录 API 端口、自助服务登录地址和仪表盘地址。
+默认参数按江西理工大学南昌校区的 Dr.COM 环境配置，并主要在南昌校区网络环境中测试；赣州校区尚未做具体测试。默认参数仅作为 Dr.COM 配置示例，使用前应在“连接设置”中核对或修改门户地址、登录 API 端口、自助服务登录地址和仪表盘地址。
+
+本项目不是江西理工大学的官方软件。Windows 安装包未使用商业代码签名证书，SmartScreen 或安全软件可能提示未知发布者。

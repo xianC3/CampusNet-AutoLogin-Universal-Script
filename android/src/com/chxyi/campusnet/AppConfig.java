@@ -13,8 +13,8 @@ final class AppConfig {
     static final String PASSWORD = "";
     static final String DEFAULT_PROVIDER_SUFFIX = "";
     static final String DEFAULT_SSID = "";
+    // 开放版固定关闭受信任设备模式：不记录、不读取用户 MAC 名单
     static final boolean PERSONAL_MODE = false;
-    static final String DEFAULT_TRUSTED_MACS = "";
 
     static final String PREFS = "campusnet_prefs";
     static final String KEY_AUTO_ENABLED = "auto_enabled";
@@ -25,8 +25,6 @@ final class AppConfig {
     static final String KEY_ACCOUNT = "account";
     static final String KEY_PASSWORD = "password";
     static final String KEY_PROVIDER_SUFFIX = "provider_suffix";
-    static final String KEY_DEVICE_MAC = "device_mac";
-    static final String KEY_TRUSTED_MACS = "trusted_macs";
     static final String KEY_PORTAL_URL = "portal_url";
     static final String KEY_PORTAL_API_PORT = "portal_api_port";
     static final String KEY_CLEANUP_ENABLED = "cleanup_enabled";
